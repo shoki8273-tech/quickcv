@@ -1,0 +1,36 @@
+/* Halaman portofolio: tata letak editor dan pratinjau. Gaya isi portofolio (.pv) ada di js/portofolio.js. */
+.pf-wrap { max-width: 1360px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(320px, 440px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.pf-edit { display: grid; gap: 14px; align-content: start; }
+.pf-h { font-size: 16px; margin: 8px 0 0; }
+.pf-stack { display: grid; gap: 12px; }
+.pf-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-warn { margin: 0; background: var(--warn-bg); color: var(--warn); padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+.pf-proj > summary { cursor: pointer; font-weight: 600; list-style-position: inside; }
+.pf-proj[open] > summary { margin-bottom: 12px; }
+.pf-files { display: grid; gap: 8px; }
+.pf-photo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pf-photo img, .pf-photo .ph { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+.pf-photo img { object-fit: cover; border: 1px solid var(--line); }
+.pf-photo .ph { display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.pf-file { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; background: var(--surface); }
+.pf-file img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; flex: none; }
+.pf-fname { flex: 1; min-width: 0; word-break: break-word; font-size: 13px; }
+.pf-preview { min-width: 0; position: sticky; top: 72px; max-height: calc(100vh - 92px); overflow: auto; border-radius: 14px; border: 1px solid var(--line); }
+.pf-preview .pv { border-radius: 0; }
+/* Di HP, aturan app.css menyembunyikan tombol appbar (halaman CV punya bilah bawah). Halaman ini tidak punya, jadi tombolnya ditampilkan lagi. */
+@media (max-width: 959px) {
+  .appbar-in { flex-direction: column; align-items: stretch; gap: 8px; }
+  .appbar-actions { gap: 8px; }
+  .appbar-actions .applink { margin-right: 4px; }
+  .appbar-actions button { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 30%; padding: 9px 10px; font-size: 13px; }
+}
+@media (max-width: 900px) {
+  .pf-wrap { grid-template-columns: 1fr; padding: 14px; }
+  .pf-preview { position: static; max-height: none; }
+}
+@media print {
+  .appbar, .pf-edit, #toast { display: none !important; }
+  body { background: #fff; }
+  .pf-wrap { display: block; padding: 0; }
+  .pf-preview { position: static; max-height: none; overflow: visible; border: 0; }
+}
